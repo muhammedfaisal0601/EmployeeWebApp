@@ -39,6 +39,34 @@ public class EmployeeDAO {
     }
 
     // ─────────────────────────────────────────────────────────
+    // GET NEXT AUTO EMPNO
+    // ─────────────────────────────────────────────────────────
+
+    public int getNextEmpno() {
+
+        String sql =
+                "SELECT COALESCE(MAX(Empno), 1000) + 1 " +
+                "FROM Employee";
+
+        try (Connection con = getConnection();
+             PreparedStatement ps =
+                     con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+
+                return rs.getInt(1);
+            }
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+        }
+
+        return 1001;
+    }
+
+    // ─────────────────────────────────────────────────────────
     // ADD EMPLOYEE
     // ─────────────────────────────────────────────────────────
 
